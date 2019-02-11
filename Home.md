@@ -14,10 +14,10 @@ The code is divided into three self-contained folders:
 
 - **intra_blob** folder: conditional recursively extended search within each blob, defining sub-blobs:
   - **intra_blob_root()** evaluates and calls different branches in each layer of recursion:
-  - **angle_blobs()** defines sub- a_blobs: areas of same-sign deviation of difference between angles of adjacent gradients
-  - **inc_deriv()** defines sub- hg_blobs: areas of same-sign deviation of incremental-derivation gradients 
-  - **inc_range()** defines sub- rng_blobs: areas of same-sign deviation of incremental-range gradients
-  - **comp_Py_():** a draft for comparison between consecutive Ps (horizontal slices) in blob segments
+  - **angle_blobs()** defines a_blobs: area of same-sign deviation of difference between angles of adjacent gradients
+  - **inc_deriv()** defines hg_blobs: area of same-sign deviation of higher-derivation gradients 
+  - **inc_range()** defines rng_blobs: area of same-sign deviation of greater-range gradients
+  - **comp_Py_():** a draft for comparison between Ps (horizontal slices) in blob segments
 
 - **inter_blob**: 
   - higher levels of 2D alg, will compare between blobs within image, forming higher-composition blobs. 
