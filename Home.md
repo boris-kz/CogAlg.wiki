@@ -8,15 +8,15 @@ Most of the programming is currently done by [Khanh Nguyen](https://github.com/k
 
 **frame_2D alg:** currently a work-in-progress, will process still images:
 
-- [frame_blobs()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/frame_blobs.py) defines initial g_blobs: contiguous areas of same-sign deviation of maximal gradient per pixel. This is clustering / segmentation within an image, the code is functional.
+- [frame_blobs()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/frame_blobs.py) defines initial blobs: contiguous areas of same-sign deviation of gradient per pixel. This is basic clustering / segmentation within an image, but resulting blobs also contain comparison-derived parameters for future inter-blob comparison. This code is functional.
 
-- [intra_blob](https://github.com/boris-kz/CogAlg/tree/master/frame_2D_alg/intra_blob_reprocessing) folder: conditional recursively extended search within each blob, defining sub-blobs:
+- [intra_blob_debug](https://github.com/boris-kz/CogAlg/tree/master/frame_2D_alg/intra_blob_debug): conditional recursively extended search within selected blobs and then sub_blobs, which converts them into master blob and respective sub-blobs:
 
-  - [intra_blob_root()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/intra_blob_reprocessing/intra_blob_draft.py) evaluates and calls different branches in each layer of recursion:
-  - [angle_blobs()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/intra_blob_reprocessing/angle_blobs.py) defines sub- a_blobs: contiguous areas of same-sign deviation of difference between angles of adjacent gradients
-  - [inc_deriv()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/intra_blob_reprocessing/inc_deriv.py) defines hg_blobs: area of same-sign deviation of higher-derivation gradients
-  - [inc_range()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/intra_blob_reprocessing/inc_range.py) defines rng_blobs: area of same-sign deviation of greater-range gradients
-  - [comp_Py_()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/intra_blob_reprocessing/comp_Py_.py): a draft for comparison between consecutive Ps: horizontal slices of blob segments. This will be similar to higher levels of 1D alg.
+  - [generic_branch()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/generic_branch.py) is called by intra_blob to perform branch-specific extended comparison and form corresponding master blob. Each layer of intra-blob may call four types of deeper comparison branches:
+  - [comp_angle()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/comp_angle.py) computes and compares angle of gradient, to define sub- ang_blobs: contiguous areas of same-sign deviation of difference between angles of adjacent gradients
+  - [comp_deriv()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/comp_deriv.py) compares gradient to define der_blobs: contiguous areas of same-sign deviation of higher-derivation gradients
+  - [comp_range()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/comp_range.py) compares input parameter to define rng_blobs: contiguous areas of same-sign deviation of incrementally-greater-range gradients
+  - [comp_P_draft()](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/comp_P_draft.py): a draft for comparison between vertically consecutive Ps: horizontal slices of blob segments. This will be similar to higher levels of 1D alg.
 
 - inter_blob:
 
