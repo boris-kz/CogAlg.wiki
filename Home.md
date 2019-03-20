@@ -26,7 +26,8 @@ Most of the programming is currently done by [Khanh Nguyen](https://github.com/k
 
 - [video_draft()](https://github.com/boris-kz/CogAlg/blob/master/video_3D_alg/video_draft.py) is a 3D extension of outdated frame_blobs. Eventually, it will extend all of 2D alg with time dimension. 
 
-Higher levels for each will process discontinuous search among full-D patterns. We will then add colors, audio, and text. Initial testing could be recognition of labeled images, but 2D is a poor representation of our 4D world, we will probably start directly with video or stereo video.
+Higher levels for each will process discontinuous search among full-D patterns. We will then add colors, maybe audio and text. Initial testing could be recognition of labeled images, but 2D is a poor representation of our 4D world, we will probably start directly with video or stereo video.
+
 Complete hierarchical algorithm will have two-level code: 
 - 1st level algorithm: contiguous cross-comparison over full-D cycle, plus bit-filter feedback 
 - recursive increment in complexity of both cross-comparison and feedback, generating next-level algorithm.
