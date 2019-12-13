@@ -24,10 +24,9 @@ The code is divided into three self-contained folders:
  2nd level and a prototype for recursive meta-level 2D algorithm, to be added:
  
    - merge_blob_: merge weak blobs (with negative summed value) into infra-blob(): for comp_blob_ but not intra_blob,
-    - comp_blob_: cross-comp of same range and derivation blobs within root blob ) frame, 
-    forms incrementally higher-composition super-blobs, with selective elements cross-comp,
-    - comp_layer_: cluster | reorder -> bi-hier? sub_blobs comp to higher-blob: contour or axis? 
-    - eval_overlap: redundant reps of combined-core positive blob areas, vertical or cross-fork? 
+   - comp_blob_: cross-comp of same range and derivation blobs within root blob ) frame, forming incrementally higher-composition super-blobs, with selective extended cross-comp of their elements,
+   - comp_layer_: cluster | reorder -> bidirectional hierarchy? sub_blobs comp to higher-blob: contour or axis? 
+   - eval_overlap: redundant reps of combined-core positive blob areas, vertical or cross-fork? 
     
   
 **video_3D_alg:**
