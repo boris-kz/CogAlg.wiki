@@ -3,6 +3,10 @@ Welcome to the CogAlg wiki!
 Much of the programming was done by [Khanh Nguyen](https://github.com/khanh93vn/CogAlg), according to the principles introduced in README.
 The code is divided into three self-contained folders:
 
+**line_1D_alg:**
+
+- [line_POC](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_POC.py) is 1st-level core algorithm for 1D input, to demonstrate basic principles. It works, but 1D patterns are not very predictive in our 4D space-time.
+
 **frame_2D_alg:** currently a work-in-progress, will process still images:
 
  1st level:
@@ -19,11 +23,10 @@ The code is divided into three self-contained folders:
   
  2nd level and a prototype for recursive meta-level 2D algorithm, to be added:
  
-   - merge_blob_: merge weak blobs (with negative summed value) into infra-blob, for comp_blob_ but not intra_blob,
-   - comp_blob_: cross-comp of same range and derivation blobs within root blob ) frame, 
-    forms incrementally higher-composition super-blobs, with selective extended cross-comp of their elements,
-   - comp_layer_: cluster | reorder -> bi-directional hierarchy? sub_blobs comp to higher-blob: contour or axis? 
-   - eval_overlap: redundant reps of combined-core positive blob areas, vertical or cross-fork? 
+  - merge_blob_: merge weak blobs (with negative summed value) into infra-blob, for comp_blob_ but not intra_blob,
+  - comp_blob_: cross-comp of same range and derivation blobs within root blob ) frame, forms incrementally higher-composition super-blobs, with selective extended cross-comp of their elements,
+  - comp_layer_: cluster | reorder -> bi-directional hierarchy? sub_blobs comp to higher-blob: contour or axis? 
+  - eval_overlap: redundant reps of combined-core positive blob areas, vertical or cross-fork? 
   
 **video_3D_alg:**
 
