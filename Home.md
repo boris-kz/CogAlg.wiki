@@ -33,8 +33,7 @@ Beyond 1D, derivatives per dimension are combined into gradient. Here, cross-com
   
   - [comp_slice_flip](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/comp_slice_flip.py) will be terminal fork of intra_blob, selective for salient smooth elongated high-gradient blobs: likely edge contours. It forms edge-orthogonal Ps: horizontal blob slices, then cross-compares vertically consecutive Ps. This is a 2D -> 1D dimensionality reduction, converting edges into vector representations. It's similar to second level of 1D alg, which cross-compares horizontally discontinuous Ps: [line_PPs_draft](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_patterns.py). 
 
-   Root function is slice_blob, that and other other functions down to comp_slice are functional
-   Comp_slice and below are work in progress.
+    Root function of comp_slice_flip is slice_blob, that and other other functions down to comp_slice are functional. Comp_slice and below are a work in progress.
 
   
  2nd level and a prototype for recursive meta-level 2D algorithm, to be added:
