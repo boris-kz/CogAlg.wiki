@@ -4,9 +4,9 @@ Much of the coding was done by [Khanh Nguyen](https://github.com/khanh93vn/CogAl
 
 Main principle is input cross-comparison, followed by clustering by resulting match. This is done on all levels of composition: hierarchical clustering. First level cross-comp (cross-correlation) is among pixels, computing derivatives of brightness in a sliding kernel. Next step is segmentation: pixels + pixel-level derivatives ("derts") are clustered into positive and negative patterns: contiguous spans of above or below- average match.
 
+Beyond 1D, derivatives per dimension are combined into gradient. Here, cross-comparison is a basic edge-detection operator, and resulting patterns are blobs of same-sign deviation of kernel-level SAD or gradient.
 To preserve positional info for evaluation, such algorithm must be specific to external (Cartesian) dimensionality of the input. 
 Thus, we have three self-contained dimensionality-specific folders, explained below.
-Beyond 1D, derivatives per dimension are combined into gradient. Here, cross-comparison is a basic edge-detection operator, and resulting patterns are blobs of same-sign deviation of kernel-level gradient.
 
 
 **line_1D_alg:**
@@ -19,7 +19,7 @@ Beyond 1D, derivatives per dimension are combined into gradient. Here, cross-com
 
 **frame_2D_alg:**
 
- 1st level: [Chart](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/Illustrations/1st_level_2D_alg.png), the code is functional down to comp_slice.
+ 1st level: [Chart](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/Illustrations/1st_level_2D_alg.png), the code is functional down to comp_blob_draft.
   
 - [frame_blobs](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/frame_blobs.py) defines initial blobs: contiguous areas of same-sign deviation of gradient per pixel. It's a basic cross-correlation and connectivity clustering within an image, but resulting blobs also contain comparison-derived parameters for future comparison between blobs (comp_blob). 
 - [frame_blobs_par](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/frame_blobs_par.py) is POC of parallel-processing version. It is currently not much faster, but critical for potential scalability. 
@@ -30,19 +30,19 @@ Beyond 1D, derivatives per dimension are combined into gradient. Here, cross-com
    
   - [intra_comp](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/intra_comp.py) cross-compares pixels over extended range, or cross-compares angle of gradient, forming corresponding type of new gradient.
   - [draw_intra_comp](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/draw_intra_comp.py) computes gradients of the first three layers of forks over the whole frame, for visualization only (old version).
-  
-  - [comp_slice_flip](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/comp_slice_flip.py) will be terminal fork of intra_blob, selective for smooth elongated high-gradient blobs: likely edges or contours. It forms edge-orthogonal Ps: horizontal blob slices, then cross-compares vertically consecutive Ps. This is a 2D -> 1D dimensionality reduction, converting edges into vector representations. It is similar to the second level of 1D alg, which cross-compares horizontally discontinuous Ps: [line_PPs_draft](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_patterns.py). 
 
-    Root function of comp_slice_flip is slice_blob, that and other other functions down to comp_slice are functional. Comp_slice and below are a work in progress.
+  - [segment_by_direction](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/segment_by_direction.py) is pre-processing for comp_slice_.
+  - [comp_slice_](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/comp_slice_.py) will be terminal fork of intra_blob, selective for smooth elongated high-gradient blobs: likely edges or contours. It forms close-to-edge-orthogonal Ps: horizontal blob slices, then cross-compares them vertically. This is a 2D -> 1D dimensionality reduction, converting edges into vector representations. It is similar to the second level of 1D alg, which cross-compares horizontally discontinuous Ps: [line_PPs_draft](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_patterns.py). Comp_slice_ won't be very effective until blobs can be merged over minor discontinuities in comp_blob.
 
   
- 2nd level and a prototype for recursive meta-level 2D algorithm, to be added:
+ 2nd level and a prototype for recursive meta-level 2D algorithm, work-in-progress:
  
-   - comp_blob_: cross-comp of blobs formed by cross-comp of the same range and derivation within root blob or frame. 
-     Cross-comp is default for top layer of each blob, with specification by cross-comp of deeper layers if input value + match > average. Clustering the blobs (by match only?) forms incrementally higher-composition super-blobs.
+   - [comp_blob_draft](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/segment_by_direction.py) is cross-comparison among same-type blobs. It proceeds over selectively incremented relative distance: to adjacent blobs, then to adjacents of adjacents, etc. Cross-comp is default for top layer of each blob, with conditional specification by cross-comp of deeper layers if input value + match > average. Clustering the blobs by match forms incrementally higher-composition blob-graphs: bblobs.
+   - Tentative:
    - comp_layer_: cluster | reorder -> bi-directional hierarchy? sub_blobs comp to higher-blob: contour or axis?
      (called from comp_blob) 
    - eval_overlap: redundant reps of combined-core positive blob areas, vertical or cross-fork. 
+   - Compositional recursion. 
     
   
 **video_3D_alg:**
