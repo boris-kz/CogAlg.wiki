@@ -5,6 +5,7 @@ Much of the coding was done by [Khanh Nguyen](https://github.com/khanh93vn/CogAl
 Main principle is input cross-comparison, followed by clustering by resulting match. This is done on all levels of composition: hierarchical clustering. First level cross-comp (cross-correlation) is among pixels, computing derivatives of brightness in a sliding kernel. Next step is segmentation: pixels + pixel-level derivatives ("derts") are clustered into positive and negative patterns: contiguous spans of above or below- average match.
 
 Beyond 1D, derivatives per dimension are combined into gradient. Here, cross-comparison is a basic edge-detection operator, and resulting patterns are blobs of same-sign deviation of kernel-level SAD or gradient.
+
 To preserve positional info for evaluation, such algorithm must be specific to external (Cartesian) dimensionality of the input. 
 Thus, we have three self-contained dimensionality-specific folders, explained below.
 
