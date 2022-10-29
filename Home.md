@@ -22,7 +22,8 @@ A key feature here is explicit coordinates, because input position is just as im
 **frame_2D_alg:**
 
  1st level: [Chart](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/Illustrations/1st_level_2D_alg.png).
- Functional code: 
+ 
+Functional code: 
 
 - [frame_blobs](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/frame_blobs.py) defines initial blobs: contiguous areas of same-sign deviation of gradient per pixel. It's a basic cross-correlation and connectivity clustering within an image, but resulting blobs also contain comparison-derived parameters for future comparison between blobs (comp_blob). 
 - [frame_blobs_par](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/frame_blobs_par.py) is POC of parallel-processing version. It is currently not much faster, but critical for potential scalability. 
@@ -39,6 +40,7 @@ A key feature here is explicit coordinates, because input position is just as im
     - [agg_recursion](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/agg_recursion.py) is an extension of comp_slice for agglomerative recursion. It cross-compares distant PPs, and then graphs of PPs, along blob edges or skeletons. Resulting graphs (Gs) will have incremental composition and sparsity, still restricted to edges of the same blob. The complexity of the code may seem like a huge overkill, but automatic edge tracing and vectorization is still an unsolved problem. And this is a prototype for general agglomerative recursion in 2D and higher.
   
  Initial drafts, way out of date:
+
  2nd level is [frame_bblobs](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/frame_bblobs.py): cross-comp of blobs formed by frame_blobs, forming higher-composition bblobs, currently a draft.
  Final module will be [frame_recursive](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/frame_recursive.py): compositionally recursive agglomerative clustering, a 2D analog of line_recursive in 1D. It will cross-compare top layer of each input blob, of whatever composition order, with conditional specification by cross-comp of deeper layers if input value + match > average. Clustering the blobs (by match only?) forms incrementally higher-composition super-blobs: bblobs, bbblobs, etc.
 
@@ -53,6 +55,7 @@ Each D-cycle algorithm will have two-level code:
 - Agglomerative recursion, forming incrementally higher-composition levels. Cross-comparison will operate on multi-level, multi-variate input patterns, with indefinite nesting and multiple arithmetic powers (such as comparison by division). And it will be over variable and generally expanding comparison range, resulting in looser proximity clustering, vs. simple connectivity clustering on the 1st level. Discontinuity within clusters is a consequence of increasing max distance between cross-compared inputs. Comparison results will be combined for pattern evaluation and feedback of average deviation per derivative, adjusting filters (hyperparameters). 
 
 We will then add colors, maybe audio and text. Initial testing could be recognition of labeled images, but 2D is also a poor representation of our 4D world, we will probably start directly with video or stereo video.
+
 Ultimately, the algorithm should be able to operate on its own code, similar to how we work with pure math. That will be "self-improvement", including automatic generation of higher-dimensional algorithms, for space-time and derived dimensions, as well as operations on new input modalities.  
 
 Suggestions and collaboration are most welcome, see [CONTRIBUTING](https://github.com/boris-kz/CogAlg/blob/master/CONTRIBUTING.md).
