@@ -18,7 +18,7 @@ That means algorithm must be specific to external dimensionality of an input vec
 
 **line_1D_alg:**
 
-- [line_Ps](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_P.py) (old stand-alone version: [line_patterns](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_patterns.py)) is a core 1st-level algorithm for 1D input: horizontal rows of pixels within an image. It forms patterns: line segments with same-sign deviation of difference between pixels, as well as sub-patterns by divisive hierarchical clustering. Sub-patterns are formed by recursive incremental range or incremental derivation cross-comp within selected patterns.  
+- [line_Ps](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_Ps.py) (old stand-alone version: [line_patterns](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_patterns.py)) is a core 1st-level algorithm for 1D input: horizontal rows of pixels within an image. It forms patterns: line segments with same-sign deviation of difference between pixels, as well as sub-patterns by divisive hierarchical clustering. Sub-patterns are formed by recursive incremental range or incremental derivation cross-comp within selected patterns.  
 - [line_PPs](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_PPs.py) is a 2nd-level 1D algorithm, mostly done. It cross-compares each parameter of 1st-level patterns and forms Pps: param patterns, which in the aggregate represent patterns of patterns: PPs. It contains extended versions of 1st-level functions, as well as some new ones to handle intra-pattern hierarchy. 
 - [line_recursive](https://github.com/boris-kz/CogAlg/blob/master/line_1D_alg/line_recursive.py) is for level-recursion from 3rd level and higher. It forms incrementally higher levels of pattern composition and syntactic complexity, also by cross-comparison and agglomerative clustering. This should be final a module of 1D algorithm, indefinitely scalable in the complexity of discoverable patterns, still tentative and out of date.
 
@@ -37,13 +37,10 @@ But it's the easiest to develop basic principles and operations, which can then 
 
   - [intra_blob](https://github.com/boris-kz/CogAlg/tree/master/frame_2D_alg/intra_blob): recursive calls to intra_comp: cross-comparison at extended range or higher derivation within selected blobs and then sub_blobs. Each call converts input blob into root blob and forms respective sub_blobs: contiguous areas of same-sign deviation of a new gradient. 
    [Diagram](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/Illustrations/intra_blob_scheme.png).
-   
-    - [intra_comp](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/intra_comp.py) cross-compares pixels or angle of gradient or gradient itself over extended range, forming corresponding type of new gradient.
-    - [draw_intra_comp](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/draw_intra_comp.py) computes gradients of the first three layers of forks over the whole frame, for visualization only (old version).
   
     Work-in-progress:
     - [vectorize_edge_blob](https://github.com/boris-kz/CogAlg/tree/master/frame_2D_alg/vectorize_edge_blob) is a terminal fork of intra_blob, selective for smooth elongated high-gradient blobs: likely edges / contours of flat low-gradient blobs. Combination of connected edge blobs and flat blobs should represent visual objects. [vectorize_root](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/vectorize_edge_blob/root.py) calls:
-    - slice_blob, which forms edge-orthogonal Ps: 1D patterns or blob slices.
+    - slice_blob_ortho, which forms edge-orthogonal Ps: 1D patterns or blob slices.
     - [comp_slice](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/vectorize_edge_blob/comp_slice.py) cross-compares vertically consecutive Ps and forms PPs (2D patterns of patterns) along the axis of edge blob. 
     - [sub_recursion](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/vectorize_edge_blob/sub_recursion.py) is an extension of comp_slice for divisive clustering, cross-comparing Ps within exceptionally strong PPs at incremental distance (rng+) or derivation (der+), and combines them into sub-PPs, sub-sub-PPs, etc.
     - [agg_recursion](https://github.com/boris-kz/CogAlg/blob/master/frame_2D_alg/vectorize_edge_blob/agg_recursion.py) is an extension of comp_slice for agglomerative clustering. It cross-compares distant PPs, graphs of PPs, graphs of graphs, etc., along blob edges or skeletons. Resulting graphs (Gs) will have incremental composition and sparsity, still restricted to the edges of the same blob or merged blob. 
